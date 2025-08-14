@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>CYD MicroPython Builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- ESP Web Tools web component -->
+  <script type="module" src="https://unpkg.com/esp-web-tools@9/dist/web/install-button.js?module"></script>
+</head>
+<body>
+  <main>
+    <h1>CYD MicroPython — Custom Firmware Builder</h1>
+
+    <section class="card">
+      <h2>1) Your settings</h2>
+      <form id="wifiForm">
+        <label>
+          <span>Wi‑Fi SSID</span>
+          <input type="text" id="ssid" autocomplete="off" required />
+        </label>
+        <label>
+          <span>Wi‑Fi Password</span>
+          <input type="password" id="password" autocomplete="off" required />
+        </label>
+        <label>
+          <span>Device name</span>
+          <input type="text" id="devicename" value="cyd" />
+        </label>
+
+        <details>
+          <summary>Advanced</summary>
+          <label>
+            <span>MicroPython tag (git)</span>
+            <input type="text" id="mpyTag" value="v1.22.2" />
+          </label>
+          <label>
+            <span>Board</span>
+            <select id="board">
+              <option value="GENERIC">ESP32 GENERIC</option>
+              <!-- Add other boards if needed -->
+            </select>
+          </label>
+        </details>
+
+        <button type="submit" id="buildBtn">Build firmware</button>
+      </form>
+      <pre id="log" class="log"></pre>
+    </section>
+
+    <section class="card">
+      <h2>2) Flash to device</h2>
+      <p id="flashHint">Build first to enable the Flash button.</p>
+      <esp-web-install-button id="installBtn" style="display:none"></esp-web-install-button>
+    </section>
+
+    <section class="card">
+      <h2>Template preview</h2>
+      <pre id="preview" class="preview"></pre>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
