@@ -1,0 +1,10 @@
+:root { color-scheme: light dark; }
+body { font-family: system-ui, sans-serif; margin: 0; }
+main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1 { margin-bottom: 1rem; }
+.card { border: 1px solid #ccc; border-radius: 10px; padding: 1rem; margin-bottom: 1rem; }
+label { display: grid; grid-template-columns: 180px 1fr; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+input, select, button { font: inherit; padding: .5rem .6rem; }
+button { cursor: pointer; }
+.log, .preview { background: #1112; padding: 1rem; border-radius: 8px; max-height: 320px; overflow: auto; white-space: pre-wrap; }
+details { margin-top: .5rem; }
